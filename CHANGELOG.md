@@ -14,7 +14,7 @@ all.
 
 No unreleased changes.
 
-## [0.0.5] - 2026-10-31
+## [0.0.5]
 
 ### Fixed
 
@@ -27,8 +27,10 @@ No unreleased changes.
 
 - Integrate the dependency updates from Dependabot PRs #217–#234 into one
   compatible Go, operator UI, and documentation dependency graph (#236).
-- Refresh and synchronize the build and CI toolchains to Go 1.27.3 and
-  Node.js 26.12.1, the documentation deploy tool to Wrangler 4.153.0, and
+- Integrate the December dependency updates (#240, #244–#250), retaining
+  TypeScript 6 in the operator UI for compatibility with typescript-eslint.
+- Refresh and synchronize the build and CI toolchains to Go 1.27.4 and
+  Node.js 26.12.1, the documentation deploy tool to Wrangler 4.171.0, and
   the pinned PostgreSQL and Alpine images to 18.6 and 3.24.3 respectively.
 - Update the pinned GitHub build actions and DevContainer base image.
 

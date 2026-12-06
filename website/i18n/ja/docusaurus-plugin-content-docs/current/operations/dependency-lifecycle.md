@@ -10,7 +10,7 @@ Merlon は、ツールチェーン、ベースイメージ、GitHub Actions、�
 
 | コンポーネント | リポジトリの固定値 | 上流サポート期限 | 必要な対応 |
 |---|---|---|---|
-| Go | 1.27.3 | [新しいメジャー版が2つ出るまでサポート](https://go.dev/doc/devel/release)されるため、1.27 は 1.29 のリリース時にサポート終了 | セキュリティ版へ直ちに更新し、1.29 のリリース前に 1.28 への移行を完了する。 |
+| Go | 1.27.4 | [新しいメジャー版が2つ出るまでサポート](https://go.dev/doc/devel/release)されるため、1.27 は 1.29 のリリース時にサポート終了 | セキュリティ版へ直ちに更新し、1.29 のリリース前に 1.28 への移行を完了する。 |
 | Node.js | 26.12.1 | [Node.js 26 のリリース予定](https://github.com/nodejs/Release#release-schedule)では2029年4月30日に終了。[公式配布インデックス](https://nodejs.org/dist/index.json)は今回の確認時点で 26.12.1 を Current（`lts: false`）と表示 | サポート対象の最新パッチへ速やかに更新する。リリースごとに実際の LTS 状態と上流のセキュリティ情報を再確認し、EOL の90日前までに新しい LTS へ移行する。 |
 | PostgreSQL | 18.6 | [PostgreSQL 18 は2030年11月14日終了](https://www.postgresql.org/support/versioning/) | マイグレーション／復元テスト後にマイナー版を更新し、EOL の180日前までに次のメジャー版へ移行する。 |
 | Alpine Linux | 3.24.3 | [Alpine 3.24 は2028年6月1日終了](https://www.alpinelinux.org/releases/) | セキュリティ／保守リリースで再ビルドし、EOL の90日前までに新ブランチへ移行する。 |
