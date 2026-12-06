@@ -4,8 +4,9 @@
 {
   "extends": "@docusaurus/tsconfig",
   "compilerOptions": {
-    "baseUrl": ".",
-    "ignoreDeprecations": "6.0",
+    // Clear the preset's removed baseUrl and resolve @site from this file.
+    "baseUrl": null,
+    "paths": { "@site/*": ["./*"] },
     "strict": true
   },
   "exclude": [".docusaurus", "build"]

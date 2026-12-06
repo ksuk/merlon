@@ -1,4 +1,4 @@
-import '@testing-library/jest-dom'
+import '@testing-library/jest-dom/vitest'
 // toHaveNoViolations, so an accessibility failure names the rule it broke
 // rather than reading as an opaque boolean.
 import 'vitest-axe/extend-expect'
