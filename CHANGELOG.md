@@ -30,8 +30,11 @@ No unreleased changes.
 - Integrate the December dependency updates (#240, #244–#250), retaining
   TypeScript 6 in the operator UI for compatibility with typescript-eslint.
 - Refresh and synchronize the build and CI toolchains to Go 1.27.4 and
-  Node.js 26.12.1, the documentation deploy tool to Wrangler 4.171.0, and
-  the pinned PostgreSQL and Alpine images to 18.6 and 3.24.3 respectively.
+  Node.js 26.14.0 LTS, the documentation deploy tool to Wrangler 4.171.0, and
+  the pinned PostgreSQL and Alpine images to 18.7 and 3.24.4 respectively.
+- On existing PostgreSQL 18 installations, review the [18.7 migration notes](https://www.postgresql.org/docs/release/18.7/)
+  for affected indexes that need reindexing. If using incremental physical
+  backups, start a new chain with a full backup after upgrading.
 - Update the pinned GitHub build actions and DevContainer base image.
 
 ### Security
@@ -42,7 +45,7 @@ No unreleased changes.
 
 ### Verification
 
-- Recheck migration replay and integration tests against PostgreSQL 18.6,
+- Recheck migration replay and integration tests against PostgreSQL 18.7,
   together with the Go and UI tests and release-image build contract. No
   application schema or REST contract changes are introduced by this release.
 
