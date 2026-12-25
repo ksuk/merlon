@@ -38,6 +38,32 @@ all.
   export endpoints instead of returning an empty result that reads as "nothing
   was recorded" (#125).
 
+## [0.0.6]
+
+### Security
+
+- Build with Go 1.27.5, which fixes four standard-library vulnerabilities
+  reachable from the API in 1.27.4 (HTTP/2 and IDNA handling in `net/http`,
+  HTTPS proxy connection reuse, and memory use in `encoding/json`).
+- Build the operator UI and run CI on Node.js 26.15.1 LTS, which includes the
+  26.15.0 upstream security release.
+- Resolve every open npm advisory in the operator UI and documentation site
+  (#254, #255, #256, #257). `es-toolkit` 1.54.0 is the only updated package
+  bundled into the operator UI; the others are build, test, or documentation
+  dependencies: `postcss-selector-parser`, `parse5`, `semver`, `minimatch`,
+  `glob`, `domutils`, and `css-what`. The audit exception list remains empty.
+
+### Changed
+
+- Pin `domutils`, `css-what`, `parse5`, `glob`, and `minimatch` through npm
+  overrides where upstream packages still request a vulnerable major version.
+  The documentation site adds a small local entry point for `domutils`, because
+  the patched major no longer re-exports helpers that its dependents use.
+- Refresh the pinned PostgreSQL 18.7 Alpine image digest to the current
+  upstream rebuild. The PostgreSQL version is unchanged.
+
+There are no application schema, REST contract, or configuration changes.
+
 ## [0.0.5]
 
 ### Fixed

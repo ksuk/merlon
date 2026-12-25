@@ -2,14 +2,14 @@
 # never runs a toolchain under emulation: the UI bundle is architecture-neutral,
 # and Go cross-compiles to TARGETARCH natively (see api-builder below). Only the
 # runtime stage varies per target architecture.
-FROM --platform=$BUILDPLATFORM node:26.14.0-alpine3.24@sha256:0b8e30cad39525bc7475b098af04fae90f37a981945a51bc129288087ec9129f AS ui-builder
+FROM --platform=$BUILDPLATFORM node:26.15.1-alpine3.24@sha256:dd6f241b9c59c6b93629e3b597f4581a834bce342b9834a68cd6cb264abe113f AS ui-builder
 WORKDIR /ui
 COPY ui/package.json ui/package-lock.json* ./
 RUN npm ci
 COPY ui/ .
 RUN npm run build
 
-FROM --platform=$BUILDPLATFORM golang:1.27.4-alpine3.24@sha256:70bd7ddea8b6cbe5d6943cde279d6b67feb10cc924fb9100d1d8757c1575b280 AS api-builder
+FROM --platform=$BUILDPLATFORM golang:1.27.5-alpine3.24@sha256:73ccbb50bd7aee45389a12248d61e76f144a841429551fd6208201b535b09868 AS api-builder
 WORKDIR /build
 COPY api/go.mod api/go.sum* ./
 # Not suppressed: a checksum mismatch, a proxy outage, or a GOSUMDB failure has
