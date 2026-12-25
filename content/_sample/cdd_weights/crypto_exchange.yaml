@@ -1,4 +1,4 @@
-# CDD Weight Preset: Crypto Exchange (暗号資産交換業向け)
+# CDD Weight Preset: Crypto-Asset Exchange
 # Licensed under Apache-2.0 (separate from BSL 1.1)
 #
 # This is a sample starting point. Adjust weights and values
@@ -6,7 +6,8 @@
 
 schema_version: "1.0"
 preset_id: crypto_exchange
-name: 暗号資産交換業向けCDDウェイト
+name: CDD Weights for Crypto-Asset Exchanges
+name_ja: 暗号資産交換業向けCDDウェイト
 
 risk_factors:
   customer_type:

@@ -589,7 +589,8 @@ func validateDetectorAggregation(s scenario) error {
 
 func validateScenarioTopLevel(raw map[string]any) error {
 	allowed := map[string]struct{}{
-		"schema_version": {}, "scenario_id": {}, "name": {}, "description": {}, "detector": {},
+		"schema_version": {}, "scenario_id": {}, "name": {}, "name_ja": {},
+		"description": {}, "description_ja": {}, "detector": {},
 		"type": {}, "conditions": {}, "parameters": {}, "risk_tier_adjustments": {},
 		"evaluation_mode": {}, "severity": {}, "tags": {},
 	}

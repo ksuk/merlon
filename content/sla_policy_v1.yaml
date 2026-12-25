@@ -1,23 +1,27 @@
-# 内部サービス目標（SLA）ポリシー。
+# Internal service-level (SLA) policy.
 #
-# 出荷時はルールを 1 件も持たない。期限は各金融機関が自ら決めるものであり、
-# Merlon が既定値を作れば「設定した覚えのない期限で超過と表示される」ことになる。
-# これは未設定の依存を healthy と表示するのと同じ種類の誤りである（ADR-0024, DR-07）。
+# Ships with no rules. Deadlines are for each institution to decide; if Merlon
+# invented a default, operators would see items reported as overdue against a
+# deadline they never configured. That is the same kind of error as showing an
+# unconfigured dependency as healthy (ADR-0024, DR-07).
 #
-# ルールを書かない限り、ダッシュボードとアラート/ケースは期限系を
-# not_configured と表示する。0 件でも healthy でもない。
+# Until a rule is written, the dashboard, alerts, and cases report deadline state
+# as not_configured: neither zero items nor healthy.
 #
-# 第一版は単純経過時間（24 時間カレンダー）で測る。営業日カレンダーと
-# 一時停止は持たない。必要になった組織はこの文書を書き換える。
+# This first version measures plain elapsed time (a 24-hour calendar). It has no
+# business-day calendar and no pausing. An institution that writes rules replaces
+# this document with its own.
 #
-# 書き方の例（コメントのまま出荷する。有効化するにはコメントを外す）:
+# Example (shipped commented out; remove the comment markers, and the empty
+# rules list at the end of this file, to enable it):
 #
 # rules:
-#   # 種別ごとの包括的な期限。severity / priority を書かなければその種別の全件に適用される。
+#   # Blanket deadline for a kind. Without severity / priority it applies to every
+#   # item of that kind.
 #   - kind: alert
 #     within_hours: 72
-#     description: 全アラートの一次対応期限
-#   # より具体的なルールが包括的なルールに優先する。
+#     description: Initial response deadline for all alerts
+#   # A more specific rule takes precedence over a blanket one.
 #   - kind: alert
 #     severity: critical
 #     within_hours: 4

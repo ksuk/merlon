@@ -4,54 +4,61 @@
 
 Sample rules and thresholds are public by design and can be used to infer detection behavior. They are not production-ready controls. Replace every sample threshold, scenario, and list with values derived from the deploying institution's documented risk assessment, and keep production values confidential. The sample content exists to demonstrate the configuration format, not to provide regulatory coverage.
 
-本ディレクトリは、Merlon のルール定義コンテンツを格納する。AML/CFT のルール（CDD ウェイト、TM シナリオ等）は、Configuration as the Product 原則に基づき、JSON/YAML の設定として表現される。
+This directory holds Merlon's rule definition content. Following the Configuration as the Product principle, AML/CFT rules such as CDD weights and TM scenarios are expressed as JSON/YAML configuration.
 
-## ディレクトリ構成
+## Layout
 
 ### `_sample/`
-サンプルルール。**Apache-2.0** でライセンスされる（[`_sample/LICENSE`](_sample/LICENSE)）。
 
-- `tm_structuring_basic` — 基本的な分割送金検知シナリオ（[`tm_structuring.json`](_sample/tm_structuring.json)）
-- `cdd_basic_weights` — 基本的な CDD リスクウェイト（[`cdd_basic_weights.yaml`](_sample/cdd_basic_weights.yaml)）
+Sample rules, licensed under **Apache-2.0** ([`_sample/LICENSE`](_sample/LICENSE)). They are licensed separately so that the ownership of rules users derive from them is unambiguous (see [ADR-0003](../docs/decisions/0003-bsl-license-choice.md)).
 
-サンプルを Apache-2.0 で別ライセンスとするのは、ユーザーが作成するルールのライセンス帰属を明確にするためである（[ADR-0003](../docs/decisions/0003-bsl-license-choice.md) 参照）。
+- [`cdd_basic_weights.yaml`](_sample/cdd_basic_weights.yaml) — basic CDD risk weights
+- [`cdd_weights/`](_sample/cdd_weights) — CDD weight presets for crypto-asset exchanges and funds transfer service providers
+- [`tm_scenarios/`](_sample/tm_scenarios) — TM scenarios in the current v2 format
+- [`tm_scenarios_v1_compat/`](_sample/tm_scenarios_v1_compat) and [`tm_structuring.json`](_sample/tm_structuring.json) — scenarios in the older formats, kept for compatibility
+- [`country_risk_sample.yaml`](_sample/country_risk_sample.yaml) — country risk table
+- [`screening_lists/`](_sample/screening_lists) — sanctions and PEP lists
 
 ### `schema/`
-ルール定義のバリデーション用 JSON Schema。
 
-- [`tm_scenario_v2.json`](schema/tm_scenario_v2.json) — TM シナリオ定義のスキーマ（現行）
-- [`cdd_weight_v1.json`](schema/cdd_weight_v1.json) — CDD ウェイト定義のスキーマ
-- [`country_risk_v1.json`](schema/country_risk_v1.json) — カントリーリスクテーブルのスキーマ
-- [`kyc_required_fields_v1.json`](schema/kyc_required_fields_v1.json) — KYC 必須項目ポリシーのスキーマ
-- [`travel_rule_v1.json`](schema/travel_rule_v1.json) — トラベルルールポリシーのスキーマ
-- [`tm_scenario_v1.json`](schema/tm_scenario_v1.json) — TM シナリオ定義の旧スキーマ。新規作成には使用しない。エンジンは後方互換のため受理し続け、本ファイルは [ADR-0006](../docs/decisions/0006-tm-scenario-v2-migration.md) に基づき 2027-07-04 まで維持する
+JSON Schemas that validate rule definitions.
 
-各ルール定義の `schema_version` フィールドが、対応するスキーマを指す。
+- [`tm_scenario_v2.json`](schema/tm_scenario_v2.json) — TM scenario definition (current)
+- [`cdd_weight_v1.json`](schema/cdd_weight_v1.json) — CDD weight definition
+- [`country_risk_v1.json`](schema/country_risk_v1.json) — country risk table
+- [`kyc_required_fields_v1.json`](schema/kyc_required_fields_v1.json) — KYC required-fields policy
+- [`travel_rule_v1.json`](schema/travel_rule_v1.json) — Travel Rule policy
+- [`tm_scenario_v1.json`](schema/tm_scenario_v1.json) — previous TM scenario definition. Do not use it for new scenarios. The engine still accepts it for backward compatibility, and this file is maintained until 2027-07-04 under [ADR-0006](../docs/decisions/0006-tm-scenario-v2-migration.md)
 
-## カスタムルール作成の概要手順
+Each rule definition's `schema_version` field identifies its schema.
 
-1. 対象スキーマ（`schema/` 配下）を確認する
-2. サンプル（`_sample/` 配下）をひな形としてコピーする
-3. `id`・`name`・条件・ウェイト等を編集する
-4. `is_sample` を `false` に設定する
-5. スキーマでバリデーションする
-6. `config.yaml` の `scoring.active_weight_id` / `monitoring.enabled_scenarios` で有効化する
+### Default policy files
 
-詳細は [configuration.md](../docs/configuration.md) を参照。
+The policies Merlon ships with:
 
-## このディレクトリが含むもの
+- [`case_priority_v1.yaml`](case_priority_v1.yaml)
+- [`cdd_review_policy_v1.yaml`](cdd_review_policy_v1.yaml)
+- [`cdd_rule_selection_v1.yaml`](cdd_rule_selection_v1.yaml)
+- [`edd_policy_v1.yaml`](edd_policy_v1.yaml)
+- [`kyc_required_fields_v1.yaml`](kyc_required_fields_v1.yaml)
+- [`screening_readiness_v1.yaml`](screening_readiness_v1.yaml)
+- [`sla_policy_v1.yaml`](sla_policy_v1.yaml)
+- [`travel_rule_v1.yaml`](travel_rule_v1.yaml)
 
-`content/` には、`_sample/`（動作確認用サンプル）、`schema/`（スキーマ定義）、
-および次の出荷時デフォルトのポリシーファイルを置く。
+## Writing a custom rule
 
-- `case_priority_v1.yaml`
-- `cdd_review_policy_v1.yaml`
-- `cdd_rule_selection_v1.yaml`
-- `edd_policy_v1.yaml`
-- `kyc_required_fields_v1.yaml`
-- `screening_readiness_v1.yaml`
-- `sla_policy_v1.yaml`
-- `travel_rule_v1.yaml`
+1. Read the target schema under `schema/`.
+2. Copy a sample from `_sample/` as a starting point.
+3. Edit the identifier, `name`, conditions, weights, and so on.
+4. Set `is_sample` to `false` if the format has that field.
+5. Validate the file against the schema.
+6. Point the engine at the file, for example with `MERLON_CDD_WEIGHTS_PATH` or `MERLON_TM_SCENARIOS_PATH`.
+
+See [Rule Authoring](../docs/rule-authoring.md) for the full guide and [Configuration](../docs/configuration.md) for every setting.
+
+## Language
+
+English is canonical in comments, `name`, and `description`. Japanese display text goes in the optional `*_ja` fields where the schema defines them. Names and aliases in screening lists are matching data and stay in their original script. `make docs-check` enforces this.
 
 ## Engine configuration audit boundary
 

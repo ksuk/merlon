@@ -1,10 +1,11 @@
 schema_version: kyc_required_fields_v1
 policy_version: "2026-08-06-default"
-# warn: 不足があっても登録を受理し、Warning ヘッダと kyc_missing_fields で
-#       報告する。既存の連携を壊さずにポリシーを導入できる。
-# reject: 不足があれば 400 で拒否する。
+# warn:   accept the registration despite missing fields and report them in the
+#         Warning header and kyc_missing_fields. The policy can be introduced
+#         without breaking existing integrations.
+# reject: refuse a registration with missing fields with 400.
 enforcement: warn
-# types に該当がない顧客タイプはこの defaults に落ちる。
+# A customer type with no entry under types falls back to these defaults.
 defaults:
   required:
     - name
@@ -60,8 +61,9 @@ types:
       - representative_name
     recommended:
       - name_kana
-  # 犯収法上の取引時確認義務は原則免除されるため、識別に必要な最小限のみを
-  # 必須とする。制裁リスト照合は顧客タイプに関わらず実施される。
+  # Generally exempt from the verification-at-transaction duty under Japan's Act on
+  # Prevention of Transfer of Criminal Proceeds, so only the minimum needed for
+  # identification is required. Sanctions screening runs for every customer type.
   government:
     required:
       - name

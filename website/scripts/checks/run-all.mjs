@@ -8,6 +8,7 @@
 // resolved relative to the repository root via checks/lib.mjs)
 
 import { run as checkEnLanguage } from "./check-en-language.mjs";
+import { run as checkContentLanguage } from "./check-content-language.mjs";
 import { run as checkTitleStyle } from "./check-title-style.mjs";
 import { run as checkI18nParity } from "./check-i18n-parity.mjs";
 import { run as checkI18nFreshness } from "./check-i18n-freshness.mjs";
@@ -16,6 +17,7 @@ import { run as checkReadme } from "./check-readme.mjs";
 
 const CHECKS = [
   { name: "check-en-language", run: checkEnLanguage },
+  { name: "check-content-language", run: checkContentLanguage },
   { name: "check-title-style", run: checkTitleStyle },
   { name: "check-i18n-parity", run: checkI18nParity },
   { name: "check-i18n-freshness", run: checkI18nFreshness },

@@ -1,11 +1,11 @@
 schema_version: "1.0"
 content_type: country_risk_table
-name: 国別リスクテーブル（サンプル）
+name: Country Risk Table (Sample)
 effective_date: 2026-07-01
 default_score: 3
 countries:
   JP: { score: 1 }
   US: { score: 1 }
-  KP: { score: 5, reason: "FATFブラックリスト / 外為法制裁" }
-  IR: { score: 5, reason: "FATFブラックリスト" }
-  MM: { score: 4, reason: "FATFグレーリスト" }
+  KP: { score: 5, reason: "FATF blacklist / sanctions under Japan's Foreign Exchange and Foreign Trade Act" }
+  IR: { score: 5, reason: "FATF blacklist" }
+  MM: { score: 4, reason: "FATF grey list" }

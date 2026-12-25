@@ -85,6 +85,10 @@ sidebar_position: 12
 
 Docusaurus の UI 文字列翻訳ファイルが存在し、有効な JSON であることを確認する: `website/i18n/ja/code.json`、`website/i18n/ja/docusaurus-plugin-content-docs/current.json`、`website/i18n/ja/docusaurus-theme-classic/navbar.json`、及び `.../footer.json`。すべての `message` 値は日本語文字を含まなければならず、含まない場合は `website/docs-lint/ui-string-allowlist.json` に許可されたトークンのみで構成されていなければならない（GitHub、Merlon、REST API のようなブランド名・略語、数字・句読点はメッセージの判定に影響しない）。
 
+### 6. `check-content-language`
+
+`content/` 配下の出荷時設定と `deploy/helm/` 配下の Helm チャートも英語を正とするが、`docs/` の外にある。このチェックは、そこに日本語が現れると失敗する。例外は、YAML・JSON ファイルの1行で書かれた `*_ja` フィールド（`name_ja` など）と、`website/docs-lint/content-jp-allowlist.json` に列挙したスクリーニングリストの名称のみである。後者の形式と陳腐化エントリの規則はチェック1と同じである。
+
 ## チェックの実行
 
 ```bash

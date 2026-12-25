@@ -160,6 +160,15 @@ be entirely composed of tokens allowlisted in
 GitHub, Merlon, REST API; numerals and punctuation never count against a
 message).
 
+### 6. `check-content-language`
+
+Shipped configuration under `content/` and the Helm chart under `deploy/helm/`
+are English-canonical too, but sit outside `docs/`. This check fails if Japanese
+appears there, except in single-line `*_ja` fields (such as `name_ja`) in YAML
+and JSON files, and in the screening-list names listed in
+`website/docs-lint/content-jp-allowlist.json`, which uses the same format and
+stale-entry rule as check 1.
+
 ## Running the checks
 
 ```bash

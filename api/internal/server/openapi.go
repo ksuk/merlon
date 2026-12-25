@@ -1841,7 +1841,17 @@ func auditParameters() []map[string]any {
 		map[string]any{"name": "resource_type", "in": "query", "schema": map[string]any{"type": "string"}},
 		map[string]any{"name": "resource_id", "in": "query", "schema": map[string]any{"type": "string"}},
 		map[string]any{"name": "user_id", "in": "query", "schema": map[string]any{"type": "string"}},
-		map[string]any{"name": "action_category", "in": "query", "schema": map[string]any{"type": "string"}},
+		map[string]any{
+			"name": "action_category", "in": "query",
+			"description": "Operation category, grouping entries by resource_type. Allowed values: " + strings.Join(domain.AuditActionCategories(), ", ") +
+				". The other enum values (listed in x-deprecated-values) are deprecated aliases accepted until at least " + domain.AuditCategoryLegacySupportedUntil +
+				". Any other value is rejected with 400.",
+			"schema": map[string]any{
+				"type":                "string",
+				"enum":                append(domain.AuditActionCategories(), domain.DeprecatedAuditActionCategories()...),
+				"x-deprecated-values": domain.DeprecatedAuditActionCategories(),
+			},
+		},
 		map[string]any{"name": "since", "in": "query", "schema": map[string]any{"type": "string", "format": "date-time"}},
 		map[string]any{"name": "until", "in": "query", "schema": map[string]any{"type": "string", "format": "date-time"}},
 	)

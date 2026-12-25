@@ -9,6 +9,7 @@ import (
 	"net/http/httptest"
 	"net/netip"
 	"net/url"
+	"slices"
 	"strings"
 	"testing"
 	"time"
@@ -367,30 +368,92 @@ func TestAuditListFilterByActor(t *testing.T) {
 	}
 }
 
-// TestAuditListFilterByActionCategory verifies ALD-001's operation-category
-// filter, which groups entries by resource_type (domain.ResourceTypesForCategory).
-func TestAuditListFilterByActionCategory(t *testing.T) {
+// TestAuditFilterByActionCategory verifies ALD-001's operation-category filter
+// on both the listing and export endpoints: every code and its deprecated alias
+// select exactly the category's resource types.
+func TestAuditFilterByActionCategory(t *testing.T) {
 	s := testServerFull()
 	ctx := context.Background()
 	now := time.Now()
 
-	mustCreateAuditEntry(t, s, ctx, "cat-user", "customers", "cust-1", now)
-	mustCreateAuditEntry(t, s, ctx, "cat-user", "rules", "rule-1", now.Add(time.Second))
-
-	req := httptest.NewRequest(http.MethodGet, "/api/v1/audit?user_id=cat-user&action_category="+url.QueryEscape("顧客データ"), nil)
-	rec := httptest.NewRecorder()
-	s.Handler().ServeHTTP(rec, req)
-	if rec.Code != http.StatusOK {
-		t.Fatalf("status = %d, want %d, body: %s", rec.Code, http.StatusOK, rec.Body.String())
+	resourceTypes := []string{
+		"auth", "session", "customers", "rules", "rule_definitions", "alerts", "cases", "reports", "whitelist",
+		"admin", "apikeys", "users", "retention_policy", "webhooks", "webhook_dlq", "transactions",
+	}
+	for i, resourceType := range resourceTypes {
+		mustCreateAuditEntry(t, s, ctx, "cat-user", resourceType, "r-1", now.Add(time.Duration(i)*time.Second))
 	}
 
-	entries, _ := decodeListResponse[domain.AuditEntry](t, rec.Body)
-	if len(entries) < 1 {
-		t.Fatal("expected at least 1 entry for category 顧客データ")
+	cases := []struct {
+		code, legacy string
+		want         []string
+	}{
+		{"auth", "認証", []string{"auth", "session"}},
+		{"customer_data", "顧客データ", []string{"customers"}},
+		{"rule_management", "ルール管理", []string{"rule_definitions", "rules"}},
+		{"alert_case", "アラート・ケース", []string{"alerts", "cases"}},
+		{"str", "STR", []string{"reports"}},
+		{"whitelist", "ホワイトリスト", []string{"whitelist"}},
+		{"admin", "管理操作", []string{"admin", "apikeys", "retention_policy", "users", "webhook_dlq", "webhooks"}},
+		{"", "", resourceTypes},
 	}
+	for _, tc := range cases {
+		want := slices.Sorted(slices.Values(tc.want))
+		for _, value := range []string{tc.code, tc.legacy} {
+			query := "user_id=cat-user&action_category=" + url.QueryEscape(value)
+
+			t.Run("list/"+value, func(t *testing.T) {
+				rec := httptest.NewRecorder()
+				s.Handler().ServeHTTP(rec, httptest.NewRequest(http.MethodGet, "/api/v1/audit?"+query, nil))
+				if rec.Code != http.StatusOK {
+					t.Fatalf("status = %d, want %d, body: %s", rec.Code, http.StatusOK, rec.Body.String())
+				}
+				entries, _ := decodeListResponse[domain.AuditEntry](t, rec.Body)
+				if got := auditResourceTypes(entries); !slices.Equal(got, want) {
+					t.Errorf("resource types = %v, want %v", got, want)
+				}
+			})
+			t.Run("export/"+value, func(t *testing.T) {
+				rec := httptest.NewRecorder()
+				s.Handler().ServeHTTP(rec, httptest.NewRequest(http.MethodGet, "/api/v1/audit/export?format=json&"+query, nil))
+				if rec.Code != http.StatusOK {
+					t.Fatalf("status = %d, want %d, body: %s", rec.Code, http.StatusOK, rec.Body.String())
+				}
+				var entries []domain.AuditEntry
+				if err := json.Unmarshal(rec.Body.Bytes(), &entries); err != nil {
+					t.Fatal(err)
+				}
+				if got := auditResourceTypes(entries); !slices.Equal(got, want) {
+					t.Errorf("resource types = %v, want %v", got, want)
+				}
+			})
+		}
+	}
+}
+
+func auditResourceTypes(entries []domain.AuditEntry) []string {
+	types := make([]string, 0, len(entries))
 	for _, e := range entries {
-		if e.ResourceType != "customers" {
-			t.Errorf("resource_type = %q, want %q for category 顧客データ", e.ResourceType, "customers")
+		types = append(types, e.ResourceType)
+	}
+	slices.Sort(types)
+	return types
+}
+
+// TestAuditRejectsUnknownActionCategory verifies that a mistyped category is an
+// error, not an empty result an auditor would read as "nothing was recorded".
+func TestAuditRejectsUnknownActionCategory(t *testing.T) {
+	s := testServerFull()
+	for _, path := range []string{"/api/v1/audit?", "/api/v1/audit/export?format=json&"} {
+		for _, value := range []string{"authentication", "Auth", "customers"} {
+			rec := httptest.NewRecorder()
+			s.Handler().ServeHTTP(rec, httptest.NewRequest(http.MethodGet, path+"action_category="+value, nil))
+			if rec.Code != http.StatusBadRequest {
+				t.Errorf("%s%s: status = %d, want %d", path, value, rec.Code, http.StatusBadRequest)
+			}
+			if body := rec.Body.String(); !strings.Contains(body, "validation_failed") || !strings.Contains(body, "customer_data") {
+				t.Errorf("%s%s: body should carry validation_failed and the allowed values: %s", path, value, body)
+			}
 		}
 	}
 }
