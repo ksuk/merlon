@@ -122,6 +122,25 @@ test("filters by resource", async () => {
   expect(url.searchParams.get("resource_id")).toBe("cust-123")
 })
 
+test("sends the category code while showing the localized label", async () => {
+  const fetchSpy = vi.spyOn(globalThis, "fetch").mockResolvedValue(paginatedResponse([]))
+
+  renderWithRouter(<AuditPage />)
+  await screen.findByText("監査ログがありません")
+  fetchSpy.mockClear()
+
+  const option = screen.getByRole<HTMLOptionElement>("option", { name: "顧客データ" })
+  fireEvent.change(screen.getByLabelText("操作カテゴリ"), {
+    target: { value: option.value },
+  })
+
+  await waitFor(() => {
+    expect(fetchSpy).toHaveBeenCalled()
+  })
+  const url = new URL(fetchSpy.mock.calls[0][0] as string, "http://localhost")
+  expect(url.searchParams.get("action_category")).toBe("customer_data")
+})
+
 test("export button triggers download", async () => {
   vi.spyOn(globalThis, "fetch").mockResolvedValue(paginatedResponse([]))
   const exportSpy = vi.spyOn(api.audit, "export").mockResolvedValue(undefined)

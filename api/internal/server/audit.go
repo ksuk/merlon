@@ -240,6 +240,20 @@ func auditCursor(e domain.AuditEntry) Cursor {
 	return Cursor{CreatedAt: e.CreatedAt, ID: strconv.FormatInt(e.ID, 10)}
 }
 
+// parseActionCategory normalizes the action_category filter to its code. An
+// unrecognized value is an error rather than a filter that matches nothing: an
+// empty 200 is indistinguishable from "no such activity was recorded".
+func parseActionCategory(raw string) (string, error) {
+	if raw == "" {
+		return "", nil
+	}
+	code, ok := domain.NormalizeAuditActionCategory(raw)
+	if !ok {
+		return "", fmt.Errorf("invalid action_category %q: must be one of %s", raw, strings.Join(domain.AuditActionCategories(), ", "))
+	}
+	return code, nil
+}
+
 // parseAuditListFilter reads ALD-001's filter axes (period, actor, resource,
 // operation category) plus pagination from the request's query string.
 // fetchLimit is pageReq.Limit+1 (the BuildPaginationMeta lookahead
@@ -252,11 +266,15 @@ func parseAuditListFilter(r *http.Request) (domain.AuditListFilter, PageRequest,
 	}
 
 	q := r.URL.Query()
+	actionCategory, err := parseActionCategory(q.Get("action_category"))
+	if err != nil {
+		return domain.AuditListFilter{}, PageRequest{}, err
+	}
 	filter := domain.AuditListFilter{
 		ResourceType:   q.Get("resource_type"),
 		ResourceID:     q.Get("resource_id"),
 		UserID:         q.Get("user_id"),
-		ActionCategory: q.Get("action_category"),
+		ActionCategory: actionCategory,
 		Cursor:         toDomainCursor(pageReq.Cursor),
 		Limit:          pageReq.Limit + 1,
 	}
@@ -327,11 +345,16 @@ func (s *Server) handleExportAuditLogs(w http.ResponseWriter, r *http.Request) {
 	// the filter), so Limit is left at zero — meaning "no limit" to both
 	// repository implementations, unlike the paginated listing endpoint.
 	q := r.URL.Query()
+	actionCategory, err := parseActionCategory(q.Get("action_category"))
+	if err != nil {
+		writeErrorCode(w, http.StatusBadRequest, apierr.CodeValidationFailed, err.Error())
+		return
+	}
 	filter := domain.AuditListFilter{
 		ResourceType:   q.Get("resource_type"),
 		ResourceID:     q.Get("resource_id"),
 		UserID:         q.Get("user_id"),
-		ActionCategory: q.Get("action_category"),
+		ActionCategory: actionCategory,
 	}
 	if raw := q.Get("since"); raw != "" {
 		t, err := time.Parse(time.RFC3339, raw)

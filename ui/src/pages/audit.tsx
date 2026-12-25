@@ -15,23 +15,19 @@ import { Download } from "lucide-react"
 import { Fragment, useEffect, useState } from "react"
 import { useTranslation } from "react-i18next"
 
-// ACTION_CATEGORY_VALUES mirror domain.ResourceTypesForCategory's map keys
-// (the audit design §1 operation category, ALD-001's action_category filter axis)
-// and are sent verbatim as the API query parameter, so they must stay in
-// Japanese to match the backend contract; only the displayed label (via
-// ACTION_CATEGORY_LABEL_KEYS + t()) is translated.
-const ACTION_CATEGORY_VALUES = ["", "認証", "顧客データ", "ルール管理", "アラート・ケース", "STR", "ホワイトリスト", "管理操作"] as const // i18n-ignore
-const ACTION_CATEGORY_LABEL_KEYS: Record<string, string> = {
-  "": "all",
-  "認証": "auth", // i18n-ignore
-  "顧客データ": "customerData", // i18n-ignore
-  "ルール管理": "ruleManagement", // i18n-ignore
-  "アラート・ケース": "alertCase", // i18n-ignore
-  STR: "str",
-  "ホワイトリスト": "whitelist", // i18n-ignore
-  "管理操作": "adminOp", // i18n-ignore
-}
-
+// ACTION_CATEGORIES pairs each action_category code the API accepts
+// (domain.AuditActionCategories, ALD-001) with its audit.category.* label key.
+// The empty value means "no category filter".
+const ACTION_CATEGORIES = [
+  { value: "", labelKey: "all" },
+  { value: "auth", labelKey: "auth" },
+  { value: "customer_data", labelKey: "customerData" },
+  { value: "rule_management", labelKey: "ruleManagement" },
+  { value: "alert_case", labelKey: "alertCase" },
+  { value: "str", labelKey: "str" },
+  { value: "whitelist", labelKey: "whitelist" },
+  { value: "admin", labelKey: "adminOp" },
+] as const
 
 export function AuditPage() {
   const { t, i18n } = useTranslation()
@@ -177,9 +173,9 @@ export function AuditPage() {
             onChange={(e) => setActionCategory(e.target.value)}
             className="rounded-md border bg-background px-2 py-1 text-sm"
           >
-            {ACTION_CATEGORY_VALUES.map((value) => (
+            {ACTION_CATEGORIES.map(({ value, labelKey }) => (
               <option key={value} value={value}>
-                {t(`audit.category.${ACTION_CATEGORY_LABEL_KEYS[value]}`)}
+                {t(`audit.category.${labelKey}`)}
               </option>
             ))}
           </select>
