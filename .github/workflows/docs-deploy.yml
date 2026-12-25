@@ -6,7 +6,8 @@ on:
     paths:
       - 'docs/**'
       - 'api/**'
-      - 'content/schema/**'
+      - 'content/**'
+      - 'deploy/helm/**'
       - 'scripts/**'
       - 'website/**'
       - 'Makefile'
@@ -16,7 +17,8 @@ on:
     paths:
       - 'docs/**'
       - 'api/**'
-      - 'content/schema/**'
+      - 'content/**'
+      - 'deploy/helm/**'
       - 'scripts/**'
       - 'website/**'
       - 'Makefile'

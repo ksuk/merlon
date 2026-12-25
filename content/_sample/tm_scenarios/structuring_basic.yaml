@@ -5,8 +5,10 @@
 schema_version: "2.1"
 scenario_id: tm_structuring_basic
 detector: structuring
-name: "ストラクチャリング検知（基本）"
-description: "報告閾値を回避するための取引分割を検知する"
+name: "Structuring Detection (Basic)"
+name_ja: "ストラクチャリング検知（基本）"
+description: "Detects transaction splitting intended to evade reporting thresholds"
+description_ja: "報告閾値を回避するための取引分割を検知する"
 type: aggregation
 conditions:
   transaction_type:

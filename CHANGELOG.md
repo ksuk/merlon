@@ -12,7 +12,31 @@ all.
 
 ## [Unreleased]
 
-No unreleased changes.
+### Added
+
+- Accept optional `name_ja` and `description_ja` in TM scenario v2 files, so a
+  Japanese label no longer has to replace the canonical name (#124).
+- Check in `make docs-check` that `content/` and the Helm chart stay
+  English-canonical (#124, #126).
+
+### Changed
+
+- The audit log's `action_category` filter takes the codes `auth`,
+  `customer_data`, `rule_management`, `alert_case`, `str`, `whitelist`, and
+  `admin`. The previous Japanese values and `STR` are deprecated and stay
+  accepted until at least 2028-01-31 (#125).
+- Translate the comments and display names in `content/` to English, keeping
+  the Japanese names in `*_ja` fields where the format has them. Rule
+  identifiers, thresholds, and policy values are unchanged, but configuration
+  digests of these files change (#124).
+- Translate the Helm chart README to English, including its warning that the
+  chart deploys nothing yet (#126).
+
+### Fixed
+
+- Reject an unknown `action_category` with `400` on the audit log list and
+  export endpoints instead of returning an empty result that reads as "nothing
+  was recorded" (#125).
 
 ## [0.0.5]
 

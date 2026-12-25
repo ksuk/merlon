@@ -1,9 +1,10 @@
 schema_version: edd_policy_v1
 policy_version: "2026-08-06-default"
-# EDD ウィンドウを開くリスク等級。
+# Risk tiers that open an EDD window.
 trigger_tiers:
   - high
-# 各段階は EDD 要求時点からの経過日数で発火する。after_days は狭義単調増加。
+# Each stage fires after this many days have elapsed since EDD was required.
+# after_days must be strictly increasing.
 stages:
   - name: stage1
     after_days: 30
@@ -16,12 +17,13 @@ stages:
     after_days: 90
     action: relationship_decline_recommended
     case_priority: critical
-# 期限超過の境界。最終段階の after_days 以上でなければならない。
+# Overdue boundary. Must be at least the last stage's after_days.
 due_days: 90
 completion:
   requires_rationale: true
   requires_case_link: false
-# retain_evidence: リスク等級が下がっても段階のタイムスタンプを保持し、
-#                  終了理由を記録する。エスカレーション履歴が監査可能に残る。
-# close_window:    ウィンドウを消去する（ポリシー導入前の挙動）。
+# retain_evidence: keep the stage timestamps when the risk tier drops and record
+#                  why the window ended, so the escalation history stays
+#                  auditable.
+# close_window:    clear the window (the behavior before this policy existed).
 tier_downgrade: retain_evidence

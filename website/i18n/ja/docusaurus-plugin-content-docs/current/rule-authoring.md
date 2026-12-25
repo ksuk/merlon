@@ -132,7 +132,7 @@ tags:
   - structuring
 ```
 
-必須フィールド: `schema_version`、`scenario_id`、`name`、`type`（現時点では `aggregation` のみ定義済み）、`conditions`、及び `severity`。v2.1 では明示的な `detector` も必須である。対応する検知器は `structuring`、`rapid_movement`、`high_frequency_small_amount`、`dormant_account_reactivation`、`high_risk_country_transfer` の5つであり、`scenario_id` から推測されない。`conditions` の下で、`threshold.by_customer_type` はシナリオごとに顧客種別ごとの異なるしきい値を設定でき、各顧客種別内では `by_risk_tier.{LOW,MEDIUM,HIGH}` が顧客の CDD リスクティアごとにしきい値を設定する。これは Score-Driven Architecture 原則の具体的な仕組みであり、顧客の CDD スコアがどの TM しきい値が適用されるかを決定する。`evaluation_mode` はシナリオがバッチジョブ・インライン・両方のいずれで実行されるかを制御し、省略された場合 v2 シナリオはデフォルトで `batch` となる。
+必須フィールド: `schema_version`、`scenario_id`、`name`、`type`（現時点では `aggregation` のみ定義済み）、`conditions`、及び `severity`。v2.1 では明示的な `detector` も必須である。対応する検知器は `structuring`、`rapid_movement`、`high_frequency_small_amount`、`dormant_account_reactivation`、`high_risk_country_transfer` の5つであり、`scenario_id` から推測されない。`name` と `description` は英語で書き、対応する日本語は任意の `name_ja` と `description_ja` に書く。`conditions` の下で、`threshold.by_customer_type` はシナリオごとに顧客種別ごとの異なるしきい値を設定でき、各顧客種別内では `by_risk_tier.{LOW,MEDIUM,HIGH}` が顧客の CDD リスクティアごとにしきい値を設定する。これは Score-Driven Architecture 原則の具体的な仕組みであり、顧客の CDD スコアがどの TM しきい値が適用されるかを決定する。`evaluation_mode` はシナリオがバッチジョブ・インライン・両方のいずれで実行されるかを制御し、省略された場合 v2 シナリオはデフォルトで `batch` となる。
 
 `conditions.transaction_type` はシナリオを正規化された送信元トークンに任意で限定する。明示的なトークンがない取引は、方向に応じて `inbound → transfer_in`、`outbound → transfer_out`、`internal → transfer` にフォールバックする。集計では `field: amount`、`group_by: customer_id`、`24h` のような正の期間、`function: sum` または `count` を設定し、その期間が評価に使うイベント時刻ウィンドウとなる。未知のキーや未対応の集計形状は起動時の検証で失敗する。`absolute_threshold` は検知器固有の候補を作った後に適用され、リスクティアのしきい値を下げても迂回できない安全弁である（金額メトリクスの既定値は10,000,000、高頻度カウントの既定値は25）。
 

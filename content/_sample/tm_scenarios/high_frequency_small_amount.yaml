@@ -5,8 +5,10 @@
 schema_version: "2.1"
 scenario_id: tm_high_frequency_small_amount
 detector: high_frequency_small_amount
-name: "高頻度小口取引検知"
-description: "短時間に多数の小口取引が発生した場合に検知する"
+name: "High-Frequency Small Transactions"
+name_ja: "高頻度小口取引検知"
+description: "Detects many small transactions within a short period"
+description_ja: "短時間に多数の小口取引が発生した場合に検知する"
 type: aggregation
 conditions:
   transaction_type:

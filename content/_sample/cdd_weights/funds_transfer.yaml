@@ -1,4 +1,4 @@
-# CDD Weight Preset: Funds Transfer Service Provider (資金移動業者向け)
+# CDD Weight Preset: Funds Transfer Service Provider
 # Licensed under Apache-2.0 (separate from BSL 1.1)
 #
 # This is a sample starting point. Adjust weights and values
@@ -6,7 +6,8 @@
 
 schema_version: "1.0"
 preset_id: funds_transfer
-name: 資金移動業者向けCDDウェイト
+name: CDD Weights for Funds Transfer Service Providers
+name_ja: 資金移動業者向けCDDウェイト
 
 risk_factors:
   customer_type:
@@ -52,7 +53,8 @@ risk_factors:
       # correspondent-banking and pass-through payment risk.
       correspondent_pass_through: 5
 
-  # Occupation risk band (犯収法上のKYC属性: 職業). Bands, not raw occupation
+  # Occupation risk band (a KYC attribute under Japan's Act on
+  # Prevention of Transfer of Criminal Proceeds). Bands, not raw occupation
   # strings, are the risk_factors key so this file stays a stable contract
   # even as the occupation free-text list grows; the generator/onboarding
   # process is responsible for mapping a declared occupation to a band.

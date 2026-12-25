@@ -19,8 +19,10 @@
       ],
       "description": "Explicit evaluator binding required by schema v2.1; v2.0 files use a deprecated legacy ID binding."
     },
-    "name": { "type": "string" },
-    "description": { "type": "string" },
+    "name": { "type": "string", "description": "Canonical display name, in English." },
+    "name_ja": { "type": "string", "description": "Optional Japanese display name." },
+    "description": { "type": "string", "description": "Canonical description, in English." },
+    "description_ja": { "type": "string", "description": "Optional Japanese description." },
     "type": { "type": "string", "enum": ["aggregation"] },
     "conditions": {
       "type": "object",

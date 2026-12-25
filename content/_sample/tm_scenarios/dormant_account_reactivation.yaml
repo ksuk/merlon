@@ -3,8 +3,10 @@
 schema_version: "2.1"
 scenario_id: tm_dormant_account_reactivation
 detector: dormant_account_reactivation
-name: "休眠口座急活性化検知"
-description: "長期間取引のなかった口座が急に高額取引を再開した場合に検知する"
+name: "Dormant Account Reactivation"
+name_ja: "休眠口座急活性化検知"
+description: "Detects a long-dormant account that suddenly resumes with high-value transactions"
+description_ja: "長期間取引のなかった口座が急に高額取引を再開した場合に検知する"
 type: aggregation
 conditions:
   transaction_type:

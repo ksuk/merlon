@@ -3,7 +3,7 @@
 schema_version: "1.0"
 list_id: pep_sample
 list_type: pep
-name: "PEPリスト（サンプル）"
+name: "PEP List (Sample)"
 source: "Sample PEP list"
 entries:
   - entry_id: "PEP-001"

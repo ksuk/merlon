@@ -191,7 +191,9 @@ only `aggregation` is defined), `conditions`, and `severity`. Schema v2.1
 also requires the explicit `detector`. Supported detectors are `structuring`,
 `rapid_movement`, `high_frequency_small_amount`,
 `dormant_account_reactivation`, and `high_risk_country_transfer`; the value
-is the evaluator binding and is not inferred from `scenario_id`. Under
+is the evaluator binding and is not inferred from `scenario_id`. Write `name`
+and `description` in English; the optional `name_ja` and `description_ja` hold
+their Japanese equivalents. Under
 `conditions`, `threshold.by_customer_type` lets a scenario set a different
 threshold per customer type, and within each customer type,
 `by_risk_tier.{LOW,MEDIUM,HIGH}` sets thresholds by the customer's CDD risk

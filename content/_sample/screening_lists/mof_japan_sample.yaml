@@ -3,7 +3,7 @@
 schema_version: "1.0"
 list_id: mof_japan_sample
 list_type: sanctions
-name: "財務省制裁リスト（サンプル）"
+name: "Ministry of Finance Japan Sanctions List (Sample)"
 source: "Ministry of Finance Japan (sample)"
 entries:
   - entry_id: "MOF-001"

@@ -17,6 +17,7 @@
     "name": { "type": "string" },
     "name_ja": { "type": "string" },
     "description": { "type": "string" },
+    "description_ja": { "type": "string" },
     "version": { "type": "integer", "minimum": 1 },
     "is_sample": { "type": "boolean" },
     "conditions": { "type": "object" },
