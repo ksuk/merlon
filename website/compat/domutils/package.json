@@ -1,0 +1,13 @@
+{
+  "name": "domutils",
+  "version": "4.1.2",
+  "private": true,
+  "description": "Compatibility entry point: patched domutils 4 plus the domhandler re-exports that domutils 3 provided.",
+  "license": "BSL-1.1",
+  "type": "module",
+  "exports": "./index.js",
+  "dependencies": {
+    "domhandler": "^6.0.1",
+    "domutils-patched": "npm:domutils@4.1.2"
+  }
+}
